@@ -1,0 +1,37 @@
+
+name: Terraform PR Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Terraform and Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
+
+      - name: Validate Dev Environment
+        run: |
+          terraform -chdir=environments/dev init -backend=false
+          terraform -chdir=environments/dev validate
+
+      - name: Validate Prod Environment
+        run: |
+          terraform -chdir=environments/prod init -backend=false
+          terraform -chdir=environments/prod validate
+
+      - name: Check Website Files
+        run: |
+          test -f website/index.html
+          test -f website/style.css

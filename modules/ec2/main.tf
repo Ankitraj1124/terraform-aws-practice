@@ -18,7 +18,7 @@ resource "aws_security_group" "this" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-lifecycle {
+  lifecycle {
     ignore_changes = [ingress]
   }
   tags = {
@@ -37,10 +37,10 @@ resource "aws_instance" "this" {
 
   iam_instance_profile = aws_iam_instance_profile.ssm_profile.name
 
-#tells Terraform not to propose updates when the AMI value changes after the instance has been created.
+  #tells Terraform not to propose updates when the AMI value changes after the instance has been created.
   lifecycle {
-  ignore_changes = [ami]
-}
+    ignore_changes = [ami]
+  }
 
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.this.id]
