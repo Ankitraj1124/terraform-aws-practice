@@ -43,3 +43,6 @@ __pycache__/
 
 # Generated test output
 response.json
+
+github-oidc-trust-policy.json
+github-s3-deploy-policy.json
