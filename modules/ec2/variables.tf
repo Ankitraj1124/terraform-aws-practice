@@ -38,3 +38,10 @@ variable "key_name" {
   description = "Existing EC2 key pair name"
   type        = string
 }
+
+
+variable "user_data" {
+  description = "Bootstrap script executed when the EC2 instance launches"
+  type        = string
+  default     = null
+}

@@ -54,6 +54,8 @@ module "ec2" {
 
   key_name         = "dev-ec2-key"
   allowed_ssh_cidr = "152.59.29.106/32"
+
+  user_data = file("${path.module}/../../modules/ec2/user_data.sh")
 }
 
 # Second EC2 instance in public subnet 2
@@ -71,6 +73,8 @@ module "ec2_b" {
 
   key_name         = "dev-ec2-key"
   allowed_ssh_cidr = "152.59.29.106/32"
+
+  user_data = file("${path.module}/../../modules/ec2/user_data.sh")
 }
 
 

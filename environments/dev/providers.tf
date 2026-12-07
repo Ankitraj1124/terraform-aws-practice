@@ -1,4 +1,5 @@
 
+
 terraform {
   required_providers {
     aws = {
@@ -8,6 +9,14 @@ terraform {
   }
 
   required_version = ">= 1.5.0"
+
+  backend "s3" {
+    bucket       = "ankit-terraform-state-584503398462"
+    key          = "dev/terraform.tfstate"
+    region       = "ap-southeast-2"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {

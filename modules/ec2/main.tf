@@ -37,9 +37,17 @@ resource "aws_instance" "this" {
 
   iam_instance_profile = aws_iam_instance_profile.ssm_profile.name
 
+
+
+  #to install ngenix
+  user_data = var.user_data
+
   #tells Terraform not to propose updates when the AMI value changes after the instance has been created.
   lifecycle {
-    ignore_changes = [ami]
+    ignore_changes = [
+      ami,
+      user_data
+    ]
   }
 
   subnet_id              = var.subnet_id
